@@ -1,0 +1,34 @@
+plugins {
+    id 'java'
+}
+
+group = 'programs'
+version = '1.0.0'
+
+java {
+    sourceCompatibility = JavaVersion.VERSION_17
+    targetCompatibility = JavaVersion.VERSION_17
+}
+
+sourceSets {
+    main.java.srcDirs = ['src']
+    test.java.srcDirs = ['tests']
+}
+
+dependencies {
+    compileOnly files('libs/heroes_task_lib-1.0-SNAPSHOT.jar')
+    testImplementation files('libs/heroes_task_lib-1.0-SNAPSHOT.jar')
+}
+
+tasks.register('algorithmTest', JavaExec) {
+    dependsOn testClasses
+    classpath = sourceSets.test.runtimeClasspath
+    mainClass = 'AlgorithmsTest'
+}
+tasks.named('check') {
+    dependsOn tasks.named('algorithmTest')
+}
+tasks.named('jar') {
+    archiveFileName = 'obf.jar'
+    destinationDirectory = layout.projectDirectory.dir('dist')
+}

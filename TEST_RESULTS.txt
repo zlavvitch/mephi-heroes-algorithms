@@ -1,0 +1,18 @@
+PASS generation: game budget and limit
+PASS generation: attack ratio, health tie, small budget
+PASS targets: left, right, unsorted rows, dead and empty
+PASS path: diagonal, endpoints, occupied cells, no route
+PASS path: 300 random fields vs independent BFS
+PASS battle: order, alternation and dead queue entries
+PASS battle: repeated rounds, null targets and deadlock
+PASS battle: simultaneous deaths, no survivors
+PASS battle: empty army, interruption and tie
+PASS battle: actual library programs
+PASS battle: 2,000 units stress
+PASS: 11 test groups
+Built: dist/obf.jar
+LOADED programs.GeneratePresetImpl
+LOADED programs.SimulateBattleImpl
+LOADED programs.SuitableForAttackUnitsFinderImpl
+LOADED programs.UnitTargetPathFinderImpl
+PASS game loader + four interface calls + logger injection
